@@ -28,7 +28,7 @@ class UberWebhookController extends Controller
 
             if(isset($signature) && $signature != ''){
 
-                info('integracion-uber: '. $request->__toString());
+                //info('integracion-uber: '. $request->__toString());
 
                 $content = $request->getContent();
                 $data = json_decode($content);
@@ -98,20 +98,20 @@ class UberWebhookController extends Controller
 
                     }else{
 
-                        info("El event_type {$data->event_type} no esta en la lista de event_types");
+                        info("integracion-uber: El event_type {$data->event_type} no esta en la lista de event_types");
 
                     }
 
                 }else{
 
-                    info('El hash no coincide en la peticion a /integracion-uber: '. $request->__toString());
+                    info('integracion-uber: El hash no coincide en la peticion a /integracion-uber: '. $request->__toString());
                     return response('',403);
 
                 }
 
             }else{
 
-                info('No existe el header en la peticion desconcida a /integracion-uber: '. $request->__toString());
+                info('integracion-uber: No existe el header en la peticion desconcida a /integracion-uber: '. $request->__toString());
                 return response('',403);
 
             }

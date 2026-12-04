@@ -44,12 +44,12 @@ class UberNotificationController extends Controller
 
             $response = json_decode($response);
 
-            info('$codigoHttp '.$codigoHttp);
-            info('$data->event_type: ' .$data->event_type." ". $store->nombre);
+            info('integracion-uber: $codigoHttp '.$codigoHttp);
+            info('integracion-uber: $data->event_type: ' .$data->event_type." ". $store->nombre);
 
             if(isset($response->order)){
 
-                info('$response->order->state '.$response->order->state);
+                info('integracion-uber: $response->order->state '.$response->order->state);
 
                 if($codigoHttp >= 200 && $codigoHttp <= 299){
 

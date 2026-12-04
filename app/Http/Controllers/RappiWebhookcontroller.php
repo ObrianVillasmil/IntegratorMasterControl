@@ -273,7 +273,7 @@ class RappiWebhookcontroller extends Controller
                 ];
 
                 $dsctosTotal = array_filter($request->order_detail->discounts, function($arr){
-                    return !$arr->sku && $arr->type !== 'free_shipping';
+                    return $arr->amount_by_partner > 0 && !$arr->sku && $arr->type !== 'free_shipping';
                 });
 
                 $dt = 0;

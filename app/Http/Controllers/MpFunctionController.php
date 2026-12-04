@@ -450,6 +450,7 @@ class MpFunctionController extends Controller
 
                 if(isset($precuenta)){
 
+                    $connection->table('monitor')->where('id_precuenta', $precuenta->id_precuenta)->delete();
                     $connection->table('detalle_precuenta')->where('id_precuenta',$precuenta->id_precuenta)->delete();
                     $connection->table('precuenta_base_impuesto')->where('id_precuenta',$precuenta->id_precuenta)->delete();
                     $connection->table('precuenta_app_delivery')->where('cuerpo->order->id',$request->order_id)->delete();
