@@ -17,7 +17,7 @@ class Controller extends BaseController
         $startTime = microtime(true);
         $host = config("database.connections.$conexion.host");
         $port = config("database.connections.$conexion.port", 5432);
-        $fp = @fsockopen($host, $port, $errno, $errstr, 10);
+        $fp = @fsockopen($host, $port, $errno, $errstr, 3);
         $endTime = microtime(true);
 
         if (!$fp) {

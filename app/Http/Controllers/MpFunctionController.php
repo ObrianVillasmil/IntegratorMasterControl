@@ -446,7 +446,7 @@ class MpFunctionController extends Controller
 
                 $connection->beginTransaction();
 
-                $precuenta =  $connection->table('precuenta')->where('default_name',$request->order_id)->first();
+                $precuenta = $connection->table('precuenta')->where('default_name',$request->order_id)->first();
 
                 if(isset($precuenta)){
 
